@@ -1,0 +1,131 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Outside the border the page is empty, and the frame is centered */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1c2a2f;
+}
+
+/* ---------- The frame with a border around everything ---------- */
+.frame {
+  display: flex;
+  width: min(1000px, 96vw);
+  height: min(680px, 92vh);
+  border: 2px solid #14323b;
+  background: #f3f5f7;
+  overflow: hidden;
+}
+
+/* ---------- Left column ---------- */
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #14323b;
+  color: #fff;
+}
+
+.logo {
+  height: 130px;                       /* same height as the header on the right */
+  padding: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #3c5d67;
+}
+
+#menu button {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #2a4a54;    /* line between menu items */
+  border-left: 4px solid transparent;
+  color: #c9d6d9;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#menu button:hover { background: #1d4450; color: #fff; }
+
+#menu button.active {
+  background: #1d4450;
+  color: #fff;
+  border-left-color: #e0b04d;
+}
+
+#menu button:focus-visible { outline: 2px solid #e0b04d; outline-offset: -2px; }
+
+/* ---------- Right side ---------- */
+.right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  height: 130px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #d5dde1;
+  font-size: 15px;
+}
+
+.menu-name { font-size: 18px; font-weight: 600; }
+
+/* ---------- Main area ---------- */
+.main {
+  flex: 1;
+  overflow: auto;                      /* scrolls inside the frame */
+  padding: 20px 24px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+
+.controls:empty { display: none; }
+
+.controls label { font-size: 14px; }
+
+.controls select,
+.controls input {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border: 1px solid #b9c4c9;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+/* the data: plain monospaced text */
+.report {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #000;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  .frame { height: 96vh; }
+  .sidebar { width: 130px; }
+  .logo { font-size: 16px; padding: 14px; }
+  #menu button { padding: 11px 12px; font-size: 14px; }
+  .header { padding: 12px 14px; font-size: 13px; }
+  .main { padding: 14px; }
+}

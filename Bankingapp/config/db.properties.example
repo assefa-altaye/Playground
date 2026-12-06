@@ -1,0 +1,7 @@
+# Copy this file to db.properties and fill in your own values.
+# db.properties holds your password, so do not share it or upload it anywhere.
+
+db.url=jdbc:mysql://localhost:3306/bank
+db.user=root
+db.password=your_password
+server.port=8080

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assefa Bank Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- The framed page, centered on the screen -->
+    <div class="frame">
+      <!-- Left column: title and menu -->
+      <aside class="sidebar">
+        <h2 class="logo">
+          Asse <br />
+          Bank Demo
+        </h2>
+        <nav id="menu">
+          <button data-menu="customer" class="active">Customer</button>
+          <button data-menu="account">Account</button>
+          <button data-menu="transfer">Transfer</button>
+          <button data-menu="transaction">Transaction</button>
+          <button data-menu="branch">Branch</button>
+          <button data-menu="employee">Employee</button>
+          <button data-menu="loan">Loan</button>
+          <button data-menu="report">Report</button>
+        </nav>
+      </aside>
+
+      <!-- Right side: header and main area -->
+      <div class="right">
+        <header class="header">
+          <p id="student-name"></p>
+          <p id="menu-name" class="menu-name"></p>
+          <p id="today"></p>
+        </header>
+
+        <main class="main">
+          <div id="controls" class="controls"></div>
+          <pre id="report" class="report"></pre>
+        </main>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
